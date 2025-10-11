@@ -3,25 +3,24 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="DataBinding.XamlElement.MainPage"
              Title="Data Binding a un elemento XAML">
-
-
     <VerticalStackLayout
-        Margin="24"
-        Spacing="16">
+     Margin="24"
+     Spacing="16">
+
         <Label
-            Text="Escriba un texto: "/>
+         Text="Escriba un texto"/>
         <Entry
-            x:Name="UserInputEntry"
-            TextChanged="UserInputEntry_TextChanged"/>
+     x:Name="UserInputEntry"/>
         <Label
-            Text="El usuario escribió: "/>
+         Text="El usuario escribio"/>
+
         <Label
-            Text="Aquí va a aparecer lo que escribió el usuario"
-            HorizontalOptions="Center"
-            FontAttributes="Italic"
-            x:Name="UserInputLabel"/>
-   
+
+         Text="{Binding Source={x:Reference UserInputEntry}, Path=Text}"
+         HorizontalOptions="Center"
+         FontAttributes="Italic"/>
+
     </VerticalStackLayout>
-        
+
 
 </ContentPage>
