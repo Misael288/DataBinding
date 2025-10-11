@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DataBinding.DataObject.MainPage"
+             Title="Data Binding a un objeto de datos">
+
+    
+
+    <VerticalStackLayout
+            Margin="24">
+
+            <Label
+                Text="Conteo:"
+                FontSize="Medium"/>
+            <Border
+                Stroke="Gray"
+                Margin="0, 24">
+
+            <Label
+                Text="0"
+                Margin="0, 24"
+                HorizontalOptions="Center"
+                FontSize="Large"
+                FontAttributes="Bold"
+                x:Name="ConteoLabel"/>
+            </Border>
+
+        <HorizontalStackLayout
+                Spacing="36"
+                HorizontalOptions="Center">
+
+            <Button
+                Text="Contar"
+                FontSize="Medium"
+                WidthRequest="120"
+                Clicked="OnContarButtonClicked"/>
+            <Button
+                Text="Reiniciar"
+                FontSize="Medium"
+                WidthRequest="120"
+                Clicked="OnReiniciarButtonClicked"/>
+
+        </HorizontalStackLayout>
+        
+    </VerticalStackLayout>
+
+
+</ContentPage>
