@@ -10,19 +10,19 @@ namespace DataBinding.DataObject
         {
             InitializeComponent();
             contador = new Contador();
-            ConteoLabel.Text = contador.Conteo.ToString();
+            this.BindingContext =contador;           
         }
         private void OnContarButtonClicked(object sender, EventArgs e)
         {
             contador.Contar();
-            ConteoLabel.Text = contador.Conteo.ToString();
+          
         }
 
 
         private void OnReiniciarButtonClicked(object sender, EventArgs e)
         {
             contador.Reiniciar();
-            ConteoLabel.Text = contador.Conteo.ToString();
+           
         }
 
 

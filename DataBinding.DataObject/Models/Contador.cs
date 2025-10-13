@@ -1,14 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel;
 
 namespace DataBinding.DataObject.Models
 {
-    public class Contador
+    public class Contador : INotifyPropertyChanged
     {
         private int _conteo;
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
         public int Conteo
         {
             get => _conteo;
@@ -17,6 +16,7 @@ namespace DataBinding.DataObject.Models
                 if (_conteo != value)
                 {
                     _conteo = value;
+                    OnPropertyChanged("Conteo");
                 }
             }
         }
@@ -34,5 +34,18 @@ namespace DataBinding.DataObject.Models
         {
             Conteo = 0;
         }
+        private void OnPropertyChanged(string propertyName)
+        {
+            // if (PropertyChanged != null) { 
+            //PropertyChanged(this,new PropertyChangedEventArgs(propertyName))
+
+            //}
+
+            PropertyChanged?.Invoke(
+                 this, new PropertyChangedEventArgs(propertyName));
+
+        }
+
     }
 }
+
