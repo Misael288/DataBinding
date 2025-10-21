@@ -11,12 +11,14 @@ namespace DataBinding.DataObject.Models
         public int Conteo
         {
             get => _conteo;
+           
             set
             {
                 if (_conteo != value)
                 {
                     _conteo = value;
-                    OnPropertyChanged("Conteo");
+                   // OnPropertyChanged("Conteo");
+                    OnPropertyChanged(nameof(Conteo));
                 }
             }
         }

@@ -4,7 +4,7 @@
              x:Class="DataBinding.DataObject.MainPage"
              Title="Data Binding a un objeto de datos">
 
-    
+   
 
     <VerticalStackLayout
             Margin="24">
@@ -17,11 +17,13 @@
                 Margin="0, 24">
 
                 <Label
+                    
                     Text="{Binding Path=Conteo}"
                     Margin="0, 24"
                     HorizontalOptions="Center"
                     FontSize="Large"
                     FontAttributes="Bold"
+                   
                     />
             </Border>
 

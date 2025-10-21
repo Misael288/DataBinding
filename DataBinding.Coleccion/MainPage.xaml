@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DataBinding.Coleccion.MainPage"
+            Title="Enlace de Datos a una coleccion">
+    
+    
+    <Grid
+        
+        RowDefinitions= "Auto,*"
+        Margin ="16"
+        RowSpacing="8">
+
+        <Border
+            Stroke="Gainsboro"
+            StrokeThickness="1"
+            Padding="16">
+                 <Grid
+                ColumnDefinitions=" Auto,*,Auto">
+
+                      <Label 
+                            Text="Nombre"
+                            Grid.Column="1"
+                            VerticalOptions="Center"/>
+                <Entry 
+                          x:Name="NombreEntry"
+                             BackgroundColor="Gray"
+                          Text="{Binding Path=Name}"
+                          />
+                <Button
+                            Text="Agregar"
+                            Margin="8,8,0,0"
+                            Grid.Column="2"
+                            Clicked="AgregarButtonClicked"
+                    />
+
+                 </Grid> 
+        </Border>
+
+        <CollectionView
+            SelectionMode="Single"
+            Grid.Row="1"
+            Background="Red"
+            EmptyView="No hay registros"
+            x:Name="UsuariosCollectionView"
+            ItemsSource="{Binding}">
+          
+            
+            <!-- <CollectionView.ItemsSource >
+                <x:Array Type="{x:Type x:String}">
+
+                    <x:String>Bruce Wayen  </x:String>
+                    <x:String> Clark Keen</x:String>
+                    <x:String>Peter ParKer</x:String>
+                    <x:String>Tony Stark </x:String>                    
+                </x:Array>
+                
+            </CollectionView.ItemsSource>-->
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                   
+                    <Border Stroke="Beige"
+                              StrokeThickness="1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Label
+                                Text="{Binding Path=Nombre}"
+                                FontSize="16"
+                                BackgroundColor="#512BD4"
+                                TextColor="White"
+                                Padding="4"/>
+                               
+                    </Border>
+                   
+                    
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+
+</ContentPage>
